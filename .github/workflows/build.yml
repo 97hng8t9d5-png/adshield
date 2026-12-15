@@ -1,0 +1,52 @@
+name: Build AdShield ipa
+
+on:
+  # 允许在 Actions 页面手动触发
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - "**.md"
+
+jobs:
+  build:
+    # GitHub 提供的云端 macOS 构建机
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 xcodegen（根据 project.yml 生成 Xcode 工程）
+        run: brew install xcodegen
+
+      - name: 生成 Xcode 工程
+        run: xcodegen generate
+
+      - name: 无签名构建 iOS App（含 Safari 扩展）
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project AdShield.xcodeproj \
+            -scheme AdShield \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/AdShield.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            | tail -n 40
+
+      - name: 打包为 ipa
+        run: |
+          mkdir -p build/Payload
+          cp -R "build/AdShield.xcarchive/Products/Applications/AdShield.app" build/Payload/
+          (cd build && zip -q -r AdShield-unsigned.ipa Payload)
+          ls -lh build/AdShield-unsigned.ipa
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: AdShield-ipa
+          path: build/AdShield-unsigned.ipa
+          retention-days: 30

@@ -1,0 +1,62 @@
+name: AdShield
+options:
+  bundleIdPrefix: com.adshield
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+
+targets:
+  # 宿主 App（苹果要求扩展必须装在 App 里）
+  AdShield:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    dependencies:
+      - target: AdShieldExtension   # xcodegen 自动把扩展嵌入 PlugIns/
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: AdShield
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    entitlements:
+      path: Support/App.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adshield.app
+
+  # Safari Web Extension 目标
+  AdShieldExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Extension
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: AdShield Extension
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    entitlements:
+      path: Support/Extension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adshield.app.Extension
+
+schemes:
+  AdShield:
+    build:
+      targets:
+        AdShield: all
+        AdShieldExtension: [build]
+    archive:
+      config: Release

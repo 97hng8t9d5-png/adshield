@@ -1,31 +1,35 @@
 {
   "manifest_version": 2,
   "name": "AdShield 屏蔽广告弹窗",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Safari 移动端广告与弹窗拦截：屏蔽常见广告网络请求、移除页面广告元素、拦截悬浮弹窗遮罩。",
-  "default_locale": "zh_CN",
   "icons": {
-    "16": "icons/icon16.png",
-    "32": "icons/icon32.png",
-    "48": "icons/icon48.png",
-    "96": "icons/icon96.png",
-    "128": "icons/icon128.png"
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "96": "icon96.png",
+    "128": "icon128.png"
   },
   "permissions": [
     "storage",
-    "webRequest",
-    "webRequestBlocking",
     "declarativeNetRequest",
     "<all_urls>"
   ],
   "background": {
-    "scripts": ["background.js"],
-    "persistent": true
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
   },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["content.js"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start",
       "all_frames": true
     }
@@ -34,10 +38,10 @@
     "default_popup": "popup.html",
     "default_title": "AdShield 设置",
     "default_icon": {
-      "16": "icons/icon16.png",
-      "32": "icons/icon32.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
     }
   },
   "declarative_net_request": {

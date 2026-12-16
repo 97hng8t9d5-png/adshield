@@ -1,63 +1,629 @@
 [
-  { "trigger": { "url-filter": ".*doubleclick\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*googlesyndication\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*googleadservices\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*googletagservices\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*adnxs\\.(com|net).*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*criteo\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*taboola\\.(com|io).*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*outbrain\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*popads\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*popcash\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*propellerads\\.(com|net).*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*onclickads\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*adsterra.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*adcash\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*clickadu\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*hilltopads\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*pubmatic\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*rubiconproject\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*openx\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*smartadserver\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*casalemedia\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*sharethrough\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*bidswitch\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*adform\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*mgid\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*revcontent\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*media\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*zedo\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*adcolony\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*applovin\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*inmobi\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*chartboost\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*vungle\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*google-analytics\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*googletagmanager\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*connect\\.facebook\\.net.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*facebook\\.com/tr\\?*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*hotjar\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*clarity\\.ms.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*scorecardresearch\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*quantserve\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*moatads\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*doubleverify\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*adsafeprotected\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*pos\\.baidu\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*cpro\\.baidu\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*hm\\.baidu\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*union\\.baidu\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*tanx\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*cnzz\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*umeng\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*gdt\\.qq\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*beacon\\.qq\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*miaozhen\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*ipinyou\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*mediav\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*admaster\\.com.*" }, "action": { "type": "block" } },
-  { "trigger": { "url-filter": ".*" }, "action": { "type": "css-display-none", "selector": "ins.adsbygoogle" } },
-  { "trigger": { "url-filter": ".*" }, "action": { "type": "css-display-none", "selector": "[class*='ad-container'], [class*='ad-wrapper'], [class*='ad-slot'], [class*='ad-banner']" } },
-  { "trigger": { "url-filter": ".*" }, "action": { "type": "css-display-none", "selector": "[id*='google_ads'], [id*='advert'], [class*='advertisement'], [class*='sponsored-']" } },
-  { "trigger": { "url-filter": ".*" }, "action": { "type": "css-display-none", "selector": "[class*='popup-ad'], [class*='ad-popup'], [class*='popunder']" } }
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*doubleclick\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*googlesyndication\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*googleadservices\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*googletagservices\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*adnxs\\.(com|net).*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 6,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*criteo\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*taboola\\.(com|io).*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 8,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*outbrain\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 9,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*popads\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 10,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*popcash\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*propellerads\\.(com|net).*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 12,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*onclickads\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 13,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*adsterra.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 14,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*adcash\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 15,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*clickadu\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 16,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*hilltopads\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 17,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*pubmatic\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 18,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*rubiconproject\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 19,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*openx\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 20,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*smartadserver\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 21,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*casalemedia\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 22,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*sharethrough\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 23,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*bidswitch\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 24,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*adform\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 25,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*mgid\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 26,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*revcontent\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 27,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*media\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 28,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*zedo\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 29,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*adcolony\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 30,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*applovin\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 31,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*inmobi\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 32,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*chartboost\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 33,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*vungle\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 34,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*google-analytics\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 35,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*googletagmanager\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 36,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*connect\\.facebook\\.net.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 37,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*facebook\\.com/tr\\?*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 38,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*hotjar\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 39,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*clarity\\.ms.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 40,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*scorecardresearch\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 41,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*quantserve\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 42,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*moatads\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 43,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*doubleverify\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 44,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*adsafeprotected\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 45,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*pos\\.baidu\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 46,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*cpro\\.baidu\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 47,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*hm\\.baidu\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 48,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*union\\.baidu\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 49,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*tanx\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 50,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*cnzz\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 51,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*umeng\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 52,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*gdt\\.qq\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 53,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*beacon\\.qq\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 54,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*miaozhen\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 55,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*ipinyou\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 56,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*mediav\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 57,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": ".*admaster\\.com.*",
+      "isUrlFilterCaseSensitive": false
+    }
+  }
 ]

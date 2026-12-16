@@ -108,26 +108,40 @@ browser.storage.onChanged.addListener((changes) => {
 });
 loadState();
 
-// 网络层阻塞拦截（Safari 支持 MV2 webRequest blocking）
-browser.webRequest.onBeforeRequest.addListener(
-  (details) => {
-    if (details.type === "main_frame") return;
-    const url = details.url;
-    if (isWhitelisted(url)) return;
-    for (const p of BLOCK_PATTERNS) {
-      if (p.test(url)) {
-        blockedCount++;
-        if (blockedCount % 50 === 0) {
-          browser.storage.local.set({ blockedCount });
-        }
-        browser.browserAction.setBadgeText({ text: String(Math.min(blockedCount, 999)) });
-        return { cancel: true };
-      }
+// 网络层拦截说明：Safari（尤其 iOS/iPadOS）不支持阻塞式 webRequest，
+// 真正的请求阻断由 manifest 里声明的 declarativeNetRequest 静态规则
+// （blocker-rules.json）完成。这里只做可选的可观察统计，并做好特性检测，
+// 在没有 webRequest API 的环境（iOS Safari）下静默跳过。
+function setBadge(text) {
+  try {
+    if (browser.browserAction && browser.browserAction.setBadgeText) {
+      browser.browserAction.setBadgeText({ text });
     }
-  },
-  { urls: ["<all_urls>"] },
-  ["blocking"]
-);
+  } catch (e) { /* iOS Safari 无桌面徽标，忽略 */ }
+}
+
+if (browser.webRequest && browser.webRequest.onBeforeRequest) {
+  try {
+    browser.webRequest.onBeforeRequest.addListener(
+      (details) => {
+        if (details.type === "main_frame") return;
+        const url = details.url;
+        if (isWhitelisted(url)) return;
+        for (const p of BLOCK_PATTERNS) {
+          if (p.test(url)) {
+            blockedCount++;
+            if (blockedCount % 50 === 0) {
+              browser.storage.local.set({ blockedCount });
+            }
+            setBadge(String(Math.min(blockedCount, 999)));
+            break;
+          }
+        }
+      },
+      { urls: ["<all_urls>"] }
+    );
+  } catch (e) { /* 不支持 blocking 监听时忽略 */ }
+}
 
 // 供 content.js / popup.js 通信
 browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -148,12 +162,12 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     sendResponse({ ok: true, whitelisted: msg.whitelisted });
   } else if (msg.type === "reportBlocked") {
     blockedCount += msg.count || 0;
-    browser.browserAction.setBadgeText({ text: String(Math.min(blockedCount, 999)) });
+    setBadge(String(Math.min(blockedCount, 999)));
     sendResponse({ ok: true });
   } else if (msg.type === "resetStats") {
     blockedCount = 0;
     browser.storage.local.set({ blockedCount });
-    browser.browserAction.setBadgeText({ text: "" });
+    setBadge("");
     sendResponse({ ok: true });
   }
   return true;

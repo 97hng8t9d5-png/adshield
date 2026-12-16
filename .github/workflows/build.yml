@@ -11,7 +11,8 @@ on:
 jobs:
   build:
     # GitHub 提供的云端 macOS 构建机
-    runs-on: macos-latest
+    # 用 Intel 镜像：arm64(M1) runner 免费容量紧张，排队经常 15 分钟后被踢
+    runs-on: macos-15-intel
     timeout-minutes: 30
 
     steps:

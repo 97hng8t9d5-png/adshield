@@ -91,10 +91,39 @@ function isWhitelisted(url) {
   }
 }
 
+// 白名单动态放行规则：给白名单域名加优先级更高的 allow 规则，
+// 让“加入白名单”对 declarativeNetRequest 网络拦截也真正生效（修 bug）。
+const WHITELIST_RULE_BASE = 900000;
+
+function syncWhitelistRules() {
+  const dnr = browser.declarativeNetRequest;
+  if (!dnr || !dnr.updateDynamicRules || !dnr.getDynamicRules) return;
+  try {
+    const p = dnr.getDynamicRules();
+    if (!p || !p.then) return;
+    p.then((existing) => {
+      const removeRuleIds = (existing || [])
+        .map((r) => r.id)
+        .filter((id) => id >= WHITELIST_RULE_BASE && id < WHITELIST_RULE_BASE + 1000);
+      const addRules = whitelist
+        .filter((h) => /^[a-z0-9.-]+$/i.test(h))
+        .slice(0, 100)
+        .map((host, i) => ({
+          id: WHITELIST_RULE_BASE + i,
+          priority: 2,
+          action: { type: "allow" },
+          condition: { requestDomains: [host] }
+        }));
+      return dnr.updateDynamicRules({ removeRuleIds, addRules });
+    }).catch(() => { /* Safari 版本不支持动态规则时静默降级 */ });
+  } catch (e) { /* ignore */ }
+}
+
 function loadState() {
   return new Promise((resolve) => {
     browser.storage.local.get(["whitelist"], (res) => {
       whitelist = res.whitelist || [];
+      syncWhitelistRules();
       resolve();
     });
   });
@@ -104,7 +133,10 @@ browser.storage.local.get(["blockedCount"], (res) => {
   blockedCount = res.blockedCount || 0;
 });
 browser.storage.onChanged.addListener((changes) => {
-  if (changes.whitelist) whitelist = changes.whitelist.newValue || [];
+  if (changes.whitelist) {
+    whitelist = changes.whitelist.newValue || [];
+    syncWhitelistRules();
+  }
 });
 loadState();
 
@@ -159,6 +191,7 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.whitelisted && idx < 0) whitelist.push(host);
     if (!msg.whitelisted && idx >= 0) whitelist.splice(idx, 1);
     browser.storage.local.set({ whitelist });
+    syncWhitelistRules();
     sendResponse({ ok: true, whitelisted: msg.whitelisted });
   } else if (msg.type === "reportBlocked") {
     blockedCount += msg.count || 0;

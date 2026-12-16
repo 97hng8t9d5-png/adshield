@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "AdShield 屏蔽广告弹窗",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Safari 移动端广告与弹窗拦截：屏蔽常见广告网络请求、移除页面广告元素、拦截悬浮弹窗遮罩。",
   "icons": {
     "16": "icon16.png",
@@ -13,6 +13,7 @@
   "permissions": [
     "storage",
     "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
     "<all_urls>"
   ],
   "background": {
